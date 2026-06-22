@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Plan Pricing</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://tailwindcss.com"></script>
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b0f19;
+        }
+        /* Custom subtle glass/glow effects for high-end look */
+        .premium-shadow {
+            box-shadow: 0 10px 30px -10px rgba(16, 185, 129, 0.15);
+        }
+        .featured-shadow {
+            box-shadow: 0 20px 40px -15px rgba(16, 185, 129, 0.3);
+        }
+    </style>
+</head>
+<body class="text-slate-100 flex items-center justify-center min-h-screen p-4 sm:p-6">
+
+    <div class="w-full max-w-6xl mx-auto py-8">
+        
+        <!-- Header & Toggle Section -->
+        <div class="text-center mb-12">
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
+                Choose Your <span class="text-emerald-500">Streaming Plan</span>
+            </h2>
+            <p class="text-slate-400 max-w-md mx-auto mb-8 text-sm sm:text-base">
+                Enjoy high-speed streaming on your own terms. Select a billing preference to apply instant discounts.
+            </p>
+
+            <!-- Billing Cycle Switcher -->
+            <div class="inline-flex items-center justify-center p-1 bg-slate-900 border border-slate-800 rounded-full">
+                <button id="btn-autopay" onclick="setBilling('autopay')" class="px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 bg-emerald-600 text-white shadow-lg shadow-emerald-900/30">
+                    Autopay <span class="hidden sm:inline">(Save $10/mo)</span>
+                </button>
+                <button id="btn-manual" onclick="setBilling('manual')" class="px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 text-slate-400 hover:text-slate-200">
+                    Manual Billing
+                </button>
+            </div>
+        </div>
+
+        <!-- Pricing Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+
+            <!-- Card 1: VOD Plan (Dynamic Selector) -->
+            <div class="flex flex-col justify-between p-6 sm:p-8 rounded-2xl bg-slate-950 border border-slate-800 hover:border-slate-700/60 transition-all duration-300 hover:-translate-y-1 premium-shadow relative overflow-hidden">
+                <div>
+                    <!-- Badge placeholder to maintain physical structural balance with Card 3 -->
+                    <div class="h-6 mb-4"></div> 
+                    <h3 class="text-xl font-bold mb-2">VOD Plan</h3>
+                    <p class="text-slate-400 text-sm mb-6">Select streaming connections for movies and series on-demand.</p>
+                    
+                    <!-- Dynamic Connection Dropdown -->
+                    <div class="mb-6">
+                        <label for="vod-connections" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Select Connections</label>
+                        <select id="vod-connections" onchange="updateVODPrice()" class="w-full bg-slate-900 border border-slate-800 text-slate-100 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium">
+                            <option value="1">1 Connection</option>
+                            <option value="2">2 Connections</option>
+                            <option value="3">3 Connections</option>
+                        </select>
+                    </div>
+
+                    <!-- Price Display -->
+                    <div class="mb-6">
+                        <span class="text-4xl sm:text-5xl font-extrabold" id="vod-price">$10.00</span>
+                        <span class="text-slate-400 text-sm">/mo</span>
+                    </div>
+
+                    <!-- Bullet Features -->
+                    <ul class="space-y-3 text-sm text-slate-300 mb-8">
+                        <li class="flex items-center gap-2">
+                            <span class="text-emerald-500 font-bold">✓</span> <span id="vod-connections-text">1 High-Speed Stream Connection</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="text-emerald-500 font-bold">✓</span> Full Video-On-Demand Access
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="text-emerald-500 font-bold">✓</span> Watch on Phones, Tablets, & TVs
+                        </li>
+                    </ul>
+                </div>
+
+                <a id="vod-buy-btn" href="#" target="_blank" class="block w-full py-3.5 px-4 text-center bg-slate-900 hover:bg-slate-850 text-slate-200 border border-slate-850 hover:border-slate-700 rounded-xl font-semibold text-sm transition-all duration-200">
+                    Subscribe Now
+                </a>
+            </div>
+
+            <!-- Card 2: Live TV Plan -->
+            <div class="flex flex-col justify-between p-6 sm:p-8 rounded-2xl bg-slate-950 border border-slate-800 hover:border-slate-700/60 transition-all duration-300 hover:-translate-y-1 premium-shadow relative overflow-hidden">
+                <div>
+                    <div class="h-6 mb-4"></div>
+                    <h3 class="text-xl font-bold mb-2">Live TV</h3>
+                    <p class="text-slate-400 text-sm mb-6">Uninterrupted access to premium live network channels.</p>
+                    
+                    <!-- Connection static detail -->
+                    <div class="bg-slate-900/60 border border-slate-850/50 rounded-xl p-3 text-center mb-6">
+                        <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Includes 3 Connections</span>
+                    </div>
+
+                    <!-- Price Display -->
+                    <div class="mb-6">
+                        <span class="text-4xl sm:text-5xl font-extrabold" id="livetv-price">$20.00</span>
+                        <span class="text-slate-400 text-sm">/mo</span>
+                    </div>
+
+                    <!-- Bullet Features -->
+                    <ul class="space-y-3 text-sm text-slate-300 mb-8">
+                        <li class="flex items-center gap-2">
+                            <span class="text-emerald-500 font-bold">✓</span> 3 Live Stream Connections
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="text-emerald-500 font-bold">✓</span> HD Live Network Channels
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="text-emerald-500 font-bold">✓</span> Interactive TV Guide (EPG) Included
+                        </li>
+                    </ul>
+                </div>
+
+                <a id="livetv-buy-btn" href="#" target="_blank" class="block w-full py-3.5 px-4 text-center bg-slate-900 hover:bg-slate-850 text-slate-200 border border-slate-850 hover:border-slate-700 rounded-xl font-semibold text-sm transition-all duration-200">
+                    Subscribe Now
+                </a>
+            </div>
+
+            <!-- Card 3: The Bundle Plan (Featured) -->
+            <div class="flex flex-col justify-between p-6 sm:p-8 rounded-2xl bg-slate-950 border-2 border-emerald-500 hover:-translate-y-1 transition-all duration-300 featured-shadow relative overflow-hidden">
+                <!-- Ribbon Tag -->
+                <div class="absolute top-0 right-0 bg-emerald-500 text-slate-950 text-[10px] font-extrabold tracking-widest px-4 py-1.5 uppercase rounded-bl-xl shadow-md">
+                    Best Value
+                </div>
+                <div>
+                    <div class="h-6 mb-4 flex items-center">
+                        <span class="text-[10px] text-emerald-400 font-bold uppercase tracking-wider bg-emerald-950/50 px-2.5 py-1 rounded-md border border-emerald-900/30">Complete Access</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">The Bundle</h3>
+                    <p class="text-slate-400 text-sm mb-6">Our flagship subscription. Seamlessly merges both networks.</p>
+                    
+                    <!-- Connection static detail -->
+                    <div class="bg-emerald-950/20 border border-emerald-900/30 rounded-xl p-3 text-center mb-6">
+                        <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">6 Combined Connections</span>
+                    </div>
+
+                    <!-- Price Display -->
+                    <div class="mb-6">
+                        <span class="text-4xl sm:text-5xl font-extrabold text-white" id="bundle-price">$35.00</span>
+                        <span class="text-slate-400 text-sm">/mo</span>
+                    </div>
+
+                    <!-- Bullet Features -->
+                    <ul class="space-y-3 text-sm text-slate-300 mb-8">
+                        <li class="flex items-center gap-2">
+                            <span class="text-emerald-500 font-bold">✓</span> 3 Live + 3 VOD Connections
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="text-emerald-500 font-bold">✓</span> Full Premium HD Live TV Catalog
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="text-emerald-500 font-bold">✓</span> Complete Video-On-Demand Catalog
+                        </li>
+                    </ul>
+                </div>
+
+                <a id="bundle-buy-btn" href="#" target="_blank" class="block w-full py-4 px-4 text-center bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-xl font-bold text-sm shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/30 transition-all duration-200">
+                    Subscribe Now
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // GLOBAL STATE
+        let billingCycle = "autopay"; // default to autopay
+
+        // STRIPE PAYMENT LINK CONFIGURATION
+        // Replace these placeholder links with the exact buy links you generate in your Stripe Dashboard!
+        const paymentLinks = {
+            autopay: {
+                vod1: "https://buy.stripe.com/YOUR_LINK_VOD_1_AUTOPAY",
+                vod2: "https://buy.stripe.com/YOUR_LINK_VOD_2_AUTOPAY",
+                vod3: "https://buy.stripe.com/YOUR_LINK_VOD_3_AUTOPAY",
+                livetv: "https://buy.stripe.com/YOUR_LINK_LIVE_TV_AUTOPAY",
+                bundle: "https://buy.stripe.com/YOUR_LINK_BUNDLE_AUTOPAY"
+            },
+            manual: {
+                vod1: "https://buy.stripe.com/YOUR_LINK_VOD_1_MANUAL",
+                vod2: "https://buy.stripe.com/YOUR_LINK_VOD_2_MANUAL",
+                vod3: "https://buy.stripe.com/YOUR_LINK_VOD_3_MANUAL",
+                livetv: "https://buy.stripe.com/YOUR_LINK_LIVE_TV_MANUAL",
+                bundle: "https://buy.stripe.com/YOUR_LINK_BUNDLE_MANUAL"
+            }
+        };
+
+        // DOM elements cache
+        const elVodPrice = document.getElementById("vod-price");
+        const elLiveTVPrice = document.getElementById("livetv-price");
+        const elBundlePrice = document.getElementById("bundle-price");
+        const elVodSelect = document.getElementById("vod-connections");
+        const elVodText = document.getElementById("vod-connections-text");
+        
+        const elBtnAutopay = document.getElementById("btn-autopay");
+        const elBtnManual = document.getElementById("btn-manual");
+
+        const btnVodBuy = document.getElementById("vod-buy-btn");
+        const btnLiveTVBuy = document.getElementById("livetv-buy-btn");
+        const btnBundleBuy = document.getElementById("bundle-buy-btn");
+
+        // Set active billing cycle styling and trigger updates
+        function setBilling(cycle) {
+            billingCycle = cycle;
+
+            if (cycle === "autopay") {
+                elBtnAutopay.className = "px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 bg-emerald-600 text-white shadow-lg shadow-emerald-900/30";
+                elBtnManual.className = "px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 text-slate-400 hover:text-slate-200";
+            } else {
+                elBtnManual.className = "px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 bg-slate-800 text-white border border-slate-700 shadow-md";
+                elBtnAutopay.className = "px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 text-slate-400 hover:text-slate-200";
+            }
+
+            updatePrices();
+        }
+
+        // Dynamically update price text based on active billing selection
+        function updateVODPrice() {
+            const connections = elVodSelect.value;
+            let price = "";
+            let link = "";
+
+            if (billingCycle === "autopay") {
+                if (connections === "1") { price = "$10.00"; link = paymentLinks.autopay.vod1; }
+                else if (connections === "2") { price = "$15.00"; link = paymentLinks.autopay.vod2; }
+                else if (connections === "3") { price = "$20.00"; link = paymentLinks.autopay.vod3; }
+            } else {
+                if (connections === "1") { price = "$20.00"; link = paymentLinks.autopay.vod1_manual || paymentLinks.manual.vod1; }
+                else if (connections === "2") { price = "$25.00"; link = paymentLinks.autopay.vod2_manual || paymentLinks.manual.vod2; }
+                else if (connections === "3") { price = "$30.00"; link = paymentLinks.autopay.vod3_manual || paymentLinks.manual.vod3; }
+            }
+
+            elVodPrice.innerText = price;
+            elVodText.innerText = `${connections} VOD Stream Connection(s)`;
+            btnVodBuy.href = link;
+        }
+
+        // Master controller updates all prices and outputs active buy button URLs
+        function updatePrices() {
+            // 1. Update VOD card calculations
+            updateVODPrice();
+
+            // 2. Update Live TV pricing/buttons
+            if (billingCycle === "autopay") {
+                elLiveTVPrice.innerText = "$20.00";
+                btnLiveTVBuy.href = paymentLinks.autopay.livetv;
+            } else {
+                elLiveTVPrice.innerText = "$30.00";
+                btnLiveTVBuy.href = paymentLinks.manual.livetv;
+            }
+
+            // 3. Update Bundle pricing/buttons
+            if (billingCycle === "autopay") {
+                elBundlePrice.innerText = "$35.00";
+                btnBundleBuy.href = paymentLinks.autopay.bundle;
+            } else {
+                elBundlePrice.innerText = "$45.00";
+                btnBundleBuy.href = paymentLinks.manual.bundle;
+            }
+        }
+
+        // Initialize state on load
+        window.onload = function() {
+            updatePrices();
+        }
+    </script>
+</body>
+</html>
