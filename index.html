@@ -238,13 +238,13 @@
                 else if (connections === "2") { price = "$15.00"; link = paymentLinks.autopay.vod2; }
                 else if (connections === "3") { price = "$20.00"; link = paymentLinks.autopay.vod3; }
             } else {
-                if (connections === "1") { price = "$20.00"; link = paymentLinks.autopay.vod1_manual || paymentLinks.manual.vod1; }
-                else if (connections === "2") { price = "$25.00"; link = paymentLinks.autopay.vod2_manual || paymentLinks.manual.vod2; }
-                else if (connections === "3") { price = "$30.00"; link = paymentLinks.autopay.vod3_manual || paymentLinks.manual.vod3; }
+                if (connections === "1") { price = "$20.00"; link = paymentLinks.manual.vod1; }
+                else if (connections === "2") { price = "$25.00"; link = paymentLinks.manual.vod2; }
+                else if (connections === "3") { price = "$30.00"; link = paymentLinks.manual.vod3; }
             }
 
             elVodPrice.innerText = price;
-            elVodText.innerText = `${connections} VOD Stream Connection(s)`;
+            elVodText.innerText = `${connections} High-Speed Stream Connection(s)`;
             btnVodBuy.href = link;
         }
 
